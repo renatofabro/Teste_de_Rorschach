@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-purple-50 via-purple-100 to-pink-50 min-h-screen font-sans;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 text-white px-6 py-3 rounded-lg font-medium
+           hover:bg-primary-700 transition-all duration-200 shadow-md hover:shadow-lg
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-primary-600 px-6 py-3 rounded-lg font-medium
+           hover:bg-purple-50 transition-all duration-200 shadow-md hover:shadow-lg
+           border border-primary-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-calm-300 rounded-lg
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           bg-white shadow-sm transition-all;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-lg p-8 backdrop-blur-sm;
+  }
+
+  .card-hover {
+    @apply bg-white rounded-2xl shadow-lg p-6 backdrop-blur-sm
+           hover:shadow-xl transition-all duration-300 cursor-pointer;
+  }
+}
+
+/* Animações suaves */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Estilo para carrossel */
+.carousel-container {
+  @apply relative overflow-hidden;
+}
+
+.carousel-track {
+  @apply flex transition-transform duration-500 ease-in-out;
+}
+
+.carousel-item {
+  @apply flex-shrink-0 w-full;
+}
