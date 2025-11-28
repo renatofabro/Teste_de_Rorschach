@@ -3,18 +3,17 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { testService } from '../services/api';
 
 const INKBLOT_PLACEHOLDERS = [
-  // Placeholders representando as 10 pranchas de Rorschach
-  // Em produção, você usaria imagens reais das pranchas
-  { id: 1, color: '#000000', name: 'Prancha I', desc: 'Mancha preta simétrica' },
-  { id: 2, color: '#8B0000', name: 'Prancha II', desc: 'Mancha preta e vermelha' },
-  { id: 3, color: '#DC143C', name: 'Prancha III', desc: 'Figuras humanoides' },
-  { id: 4, color: '#1a1a1a', name: 'Prancha IV', desc: 'Figura imponente' },
-  { id: 5, color: '#000000', name: 'Prancha V', desc: 'Borboleta ou morcego' },
-  { id: 6, color: '#2d2d2d', name: 'Prancha VI', desc: 'Mancha alongada' },
-  { id: 7, color: '#4a4a4a', name: 'Prancha VII', desc: 'Figuras femininas' },
-  { id: 8, color: '#FF69B4', name: 'Prancha VIII', desc: 'Primeira colorida' },
-  { id: 9, color: '#FFA500', name: 'Prancha IX', desc: 'Cores variadas' },
-  { id: 10, color: '#87CEEB', name: 'Prancha X', desc: 'Multicolorida' },
+  // Imagens locais das 10 pranchas de Rorschach
+  { id: 1, image: '/images/cards/card1.jpg', name: 'Prancha I', desc: 'Mancha preta simétrica' },
+  { id: 2, image: '/images/cards/card2.jpg', name: 'Prancha II', desc: 'Mancha preta e vermelha' },
+  { id: 3, image: '/images/cards/card3.jpg', name: 'Prancha III', desc: 'Figuras humanoides' },
+  { id: 4, image: '/images/cards/card4.jpg', name: 'Prancha IV', desc: 'Figura imponente' },
+  { id: 5, image: '/images/cards/card5.jpg', name: 'Prancha V', desc: 'Borboleta ou morcego' },
+  { id: 6, image: '/images/cards/card6.jpg', name: 'Prancha VI', desc: 'Mancha alongada' },
+  { id: 7, image: '/images/cards/card7.jpg', name: 'Prancha VII', desc: 'Figuras femininas' },
+  { id: 8, image: '/images/cards/card8.jpg', name: 'Prancha VIII', desc: 'Primeira colorida' },
+  { id: 9, image: '/images/cards/card9.jpg', name: 'Prancha IX', desc: 'Cores variadas' },
+  { id: 10, image: '/images/cards/card10.jpg', name: 'Prancha X', desc: 'Multicolorida' },
 ];
 
 const Test = () => {
@@ -158,36 +157,17 @@ const Test = () => {
           </div>
 
           {/* Inkblot Display */}
-          <div className="bg-calm-100 rounded-xl p-8 mb-6 flex items-center justify-center min-h-[300px]">
-            <div className="relative">
-              {/* Placeholder simétrico representando uma mancha de tinta */}
-              <svg width="300" height="300" viewBox="0 0 300 300">
-                {/* Espelho da mancha */}
-                <defs>
-                  <filter id="blur">
-                    <feGaussianBlur in="SourceGraphic" stdDeviation="2" />
-                  </filter>
-                </defs>
-
-                {/* Forma abstrata simétrica */}
-                <g filter="url(#blur)">
-                  {/* Lado esquerdo */}
-                  <ellipse cx="100" cy="150" rx="60" ry="100" fill={currentInkblot.color} opacity="0.9" />
-                  <circle cx="80" cy="100" r="40" fill={currentInkblot.color} opacity="0.8" />
-                  <circle cx="90" cy="200" r="35" fill={currentInkblot.color} opacity="0.85" />
-
-                  {/* Lado direito (espelhado) */}
-                  <ellipse cx="200" cy="150" rx="60" ry="100" fill={currentInkblot.color} opacity="0.9" />
-                  <circle cx="220" cy="100" r="40" fill={currentInkblot.color} opacity="0.8" />
-                  <circle cx="210" cy="200" r="35" fill={currentInkblot.color} opacity="0.85" />
-
-                  {/* Centro */}
-                  <ellipse cx="150" cy="150" rx="30" ry="120" fill={currentInkblot.color} opacity="0.95" />
-                </g>
-              </svg>
-
+          <div className="bg-white rounded-xl p-8 mb-6 flex items-center justify-center min-h-[400px]">
+            <div className="relative w-full max-w-md">
+              {/* Imagem real da prancha de Rorschach */}
+              <img
+                src={currentInkblot.image}
+                alt={currentInkblot.name}
+                className="w-full h-auto rounded-lg shadow-lg"
+                style={{ maxHeight: '500px', objectFit: 'contain' }}
+              />
               <p className="text-center text-sm text-calm-500 mt-4">
-                Representação ilustrativa - Use sua imaginação
+                {currentInkblot.name} - {currentInkblot.desc}
               </p>
             </div>
           </div>

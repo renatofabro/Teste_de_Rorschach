@@ -3,7 +3,7 @@ from typing import List, Dict
 from models import TestResponse, UserProfile
 
 OLLAMA_API_URL = "http://localhost:11434/api/generate"
-MODEL_NAME = "granite"
+MODEL_NAME = "llama3.2:3b"  # Better for psychological analysis than granite-code
 
 # Descrição das 10 pranchas do Teste de Rorschach
 RORSCHACH_CARDS = {
@@ -25,7 +25,8 @@ async def generate_ollama_response(prompt: str) -> str:
     Gera uma resposta usando a API Ollama com o modelo Granite
     """
     try:
-        async with httpx.AsyncClient(timeout=60.0) as client:
+        async with httpx.AsyncClient(timeout=300.0) as client:  # Increased to 5 minutes
+            print(f"[INFO] Enviando prompt para Ollama (modelo: {MODEL_NAME})...")
             response = await client.post(
                 OLLAMA_API_URL,
                 json={
@@ -36,10 +37,17 @@ async def generate_ollama_response(prompt: str) -> str:
             )
             response.raise_for_status()
             result = response.json()
+            print(f"[INFO] Resposta recebida do Ollama")
             return result.get("response", "")
+    except httpx.TimeoutException as e:
+        print(f"Erro: Timeout ao chamar Ollama API: {e}")
+        return f"Erro na análise: Timeout - A análise está demorando muito. Tente novamente."
+    except httpx.HTTPStatusError as e:
+        print(f"Erro HTTP ao chamar Ollama API: {e.response.status_code} - {e.response.text}")
+        return f"Erro na análise: HTTP {e.response.status_code}"
     except Exception as e:
-        print(f"Erro ao chamar Ollama API: {e}")
-        return f"Erro na análise: {str(e)}"
+        print(f"Erro ao chamar Ollama API: {type(e).__name__} - {str(e)}")
+        return f"Erro na análise: {type(e).__name__} - {str(e)}"
 
 
 def create_analysis_prompt(
@@ -62,10 +70,12 @@ INFORMAÇÕES DO PACIENTE:
 RESPOSTAS AO TESTE DE RORSCHACH:
 """
 
-    for resp in responses:
+    for i, resp in enumerate(responses, 1):
         card_desc = RORSCHACH_CARDS.get(resp.card_number, f"Prancha {resp.card_number}")
-        prompt += f"\n{card_desc}:\n"
-        prompt += f"Resposta: {resp.response_text}\n"
+        prompt += f"\n═══════════════════════════════════════════════════════\n"
+        prompt += f"RESPOSTA #{i} - {card_desc}\n"
+        prompt += f"═══════════════════════════════════════════════════════\n"
+        prompt += f"O que o paciente viu: {resp.response_text}\n"
         prompt += f"Tempo de resposta: {resp.response_time} segundos\n"
 
     prompt += """
